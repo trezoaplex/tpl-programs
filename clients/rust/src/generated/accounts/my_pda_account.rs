@@ -8,7 +8,7 @@
 use crate::generated::types::Key;
 use borsh::BorshDeserialize;
 use borsh::BorshSerialize;
-use solana_program::pubkey::Pubkey;
+use trezoa_program::pubkey::Pubkey;
 
 #[derive(BorshSerialize, BorshDeserialize, Clone, Debug, Eq, PartialEq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
@@ -17,7 +17,7 @@ pub struct MyPdaAccount {
     pub bump: u8,
 }
 
-impl MyPdaAccount {
+itpl MyPdaAccount {
     pub const LEN: usize = 2;
 
     /// Prefix values used to generate a PDA for this account.
@@ -25,7 +25,7 @@ impl MyPdaAccount {
     /// Values are positional and appear in the following order:
     ///
     ///   0. `MyPdaAccount::PREFIX`
-    ///   1. `crate::MPL_PROJECT_NAME_ID`
+    ///   1. `crate::TPL_PROJECT_NAME_ID`
     ///   2. authority (`Pubkey`)
     ///   3. name (`String`)
     pub const PREFIX: &'static [u8] = "myPdaAccount".as_bytes();
@@ -34,28 +34,28 @@ impl MyPdaAccount {
         authority: Pubkey,
         name: String,
         bump: u8,
-    ) -> Result<solana_program::pubkey::Pubkey, solana_program::pubkey::PubkeyError> {
-        solana_program::pubkey::Pubkey::create_program_address(
+    ) -> Result<trezoa_program::pubkey::Pubkey, trezoa_program::pubkey::PubkeyError> {
+        trezoa_program::pubkey::Pubkey::create_program_address(
             &[
                 "myPdaAccount".as_bytes(),
-                crate::MPL_PROJECT_NAME_ID.as_ref(),
+                crate::TPL_PROJECT_NAME_ID.as_ref(),
                 authority.as_ref(),
                 name.to_string().as_ref(),
                 &[bump],
             ],
-            &crate::MPL_PROJECT_NAME_ID,
+            &crate::TPL_PROJECT_NAME_ID,
         )
     }
 
-    pub fn find_pda(authority: &Pubkey, name: String) -> (solana_program::pubkey::Pubkey, u8) {
-        solana_program::pubkey::Pubkey::find_program_address(
+    pub fn find_pda(authority: &Pubkey, name: String) -> (trezoa_program::pubkey::Pubkey, u8) {
+        trezoa_program::pubkey::Pubkey::find_program_address(
             &[
                 "myPdaAccount".as_bytes(),
-                crate::MPL_PROJECT_NAME_ID.as_ref(),
+                crate::TPL_PROJECT_NAME_ID.as_ref(),
                 authority.as_ref(),
                 name.to_string().as_ref(),
             ],
-            &crate::MPL_PROJECT_NAME_ID,
+            &crate::TPL_PROJECT_NAME_ID,
         )
     }
 
@@ -66,11 +66,11 @@ impl MyPdaAccount {
     }
 }
 
-impl<'a> TryFrom<&solana_program::account_info::AccountInfo<'a>> for MyPdaAccount {
+itpl<'a> TryFrom<&trezoa_program::account_info::AccountInfo<'a>> for MyPdaAccount {
     type Error = std::io::Error;
 
     fn try_from(
-        account_info: &solana_program::account_info::AccountInfo<'a>,
+        account_info: &trezoa_program::account_info::AccountInfo<'a>,
     ) -> Result<Self, Self::Error> {
         let mut data: &[u8] = &(*account_info.data).borrow();
         Self::deserialize(&mut data)

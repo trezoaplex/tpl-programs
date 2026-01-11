@@ -1,5 +1,5 @@
 [package]
-name = "mpl-project-name-program"
+name = "tpl-project-name-program"
 version = "0.1.0"
 edition = "2021"
 readme = "./README.md"
@@ -14,5 +14,5 @@ borsh = "^0.10"
 shank = "0.4.2"
 num-derive = "^0.4"
 num-traits = "^0.2"
-solana-program = "~1.16"
+trezoa-program = "~1.16"
 thiserror = "^1.0"
