@@ -11,5 +11,5 @@ generateIdl({
   programId: "MyProgram1111111111111111111111111111111111",
   idlDir,
   binaryInstallDir,
-  programDir: path.join(programDir, "mpl-trezoa-name"),
+  programDir: path.join(programDir, "tpl-trezoa-name"),
 });
